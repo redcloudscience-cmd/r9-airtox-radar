@@ -47,4 +47,8 @@ def send_ntfy(title, body, url, urgent=False):
         headers={
             "Title": title[:120],
             "Priority": "high" if urgent else "default",
-            "Tags": "rotating_light,
+            "Tags": "rotating_light,warning" if urgent else "memo",
+            "Click": url,
+        },
+        timeout=15,
+    )
