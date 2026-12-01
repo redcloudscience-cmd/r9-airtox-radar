@@ -6,25 +6,25 @@
   <meta name="theme-color" content="#0f172a" />
   <title>R9 AirTox Radar</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; max-width: 560px; margin-inline: auto; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     h1 { font-size: 1.2rem; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab, .chip, button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; cursor: pointer; }
-    .tab.active, .chip.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
-    input, select { width: 100%; box-sizing: border-box; background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 0.95rem; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab, .chip, button { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+    .tab.active, .chip.active { background: #0284c7; color: white; border-color: #0ea5e9; }
+    input, select { width: 100%; box-sizing: border-box; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
     .urgent { border-left: 4px solid #ef4444; }
     .meta { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; display: flex; justify-content: space-between; }
     .title { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
     .summary { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px; }
     .actions { display: flex; gap: 8px; }
-    a { color: #38bdf8; text-decoration: none; font-size: 0.8rem; padding: 6px 0; }
+    a { color: #38bdf8; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; }
     .hidden { display: none; }
-    .result { background: #0f172a; padding: 12px; border-radius: 8px; margin-top: 8px; font-size: 0.9rem; line-height: 1.5; }
+    .result { background: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid #334155; margin-top: 8px; font-size: 0.85rem; line-height: 1.4; }
   </style>
 </head>
 <body>
-  <h1><span>R9 AirTox Radar</span><span id="count" style="font-size:0.8rem;color:#94a3b8;">Loading...</span></h1>
+  <h1><span>R9 AirTox Radar</span><span id="count">0 alerts</span></h1>
   <div class="tabs">
     <button class="tab active" onclick="showTab('feed', this)">Live Radar</button>
     <button class="tab" onclick="showTab('calc', this)">Risk Math</button>
@@ -35,30 +35,30 @@
     <div class="tabs">
       <button class="chip active" onclick="setFilter('all', this)">All</button>
       <button class="chip" onclick="setFilter('urgent', this)">Urgent Only</button>
-      <button class="chip" onclick="setFilter('Federal Register', this)">Federal</button>
-      <button class="chip" onclick="setFilter('BAAQMD', this)">BAAQMD</button>
+      <button class="chip" onclick="setFilter('federal', this)">Federal</button>
+      <button class="chip" onclick="setFilter('baaqmd', this)">BAAQMD</button>
     </div>
     <div id="list"></div>
   </div>
 
   <div id="calc-view" class="hidden">
     <div class="card">
-      <label style="font-size:0.8rem;color:#94a3b8;">Pollutant (IRIS vs. OEHHA)</label>
+      <label style="font-size:0.8rem; color:#94a3b8;">Pollutant (EPA IRIS / CA OEHHA)</label>
       <select id="chem" onchange="calcRisk()">
-        <option value="0.0000078,0.000029,30,3,Blood/Leukemia">Benzene</option>
-        <option value="0.003,0.0037,0,30,Lymphoid/Breast">Ethylene Oxide (EtO)</option>
-        <option value="0.012,0.15,0.1,0.2,Lung/Nasal">Hexavalent Chromium (Cr VI)</option>
-        <option value="0,0,0.00002,0.00035,Respiratory Tract">Acrolein (Current Non-Cancer)</option>
-        <option value="0,0.0003,5,5,Lung/Respiratory">Diesel PM (DPM)</option>
-        <option value="0.00003,0.00017,2,2,Leukemia/Reproductive">1,3-Butadiene</option>
+        <option value="0.000078,0.000029,30,3,Benzene,Blood / Immune">Benzene (IUR: 7.8e-5 | RfC: 30 µg/m³)</option>
+        <option value="0.003,0.0037,0,30,Ethylene Oxide,Lymphoid / Breast">Ethylene Oxide (IUR: 3.0e-3 | RfC: --)</option>
+        <option value="0.012,0.15,0.1,0.2,Hexavalent Chromium,Lung / Respiratory">Hexavalent Chromium (IUR: 1.2e-2 | RfC: 0.1 µg/m³)</option>
+        <option value="0,0,0.00002,0.00035,Acrolein,Respiratory / Nasal">Acrolein (IUR: -- | RfC: 0.02 µg/m³)</option>
+        <option value="0,0,0.0003,5,Diesel PM,Lung / Respiratory">Diesel PM (IUR: -- | RfC: 5 µg/m³)</option>
+        <option value="0.00003,0.00017,2,2,1,3-Butadiene,Leukemia / Reproductive">1,3-Butadiene (IUR: 3.0e-5 | RfC: 2 µg/m³)</option>
       </select>
-      <label style="font-size:0.8rem;color:#94a3b8;">Ambient Concentration (µg/m³)</label>
-      <input id="conc" type="number" step="any" value="0.5" oninput="calcRisk()" />
-      <label style="font-size:0.8rem;color:#94a3b8;">Exposure Scenario</label>
+      <label style="font-size:0.8rem; color:#94a3b8;">Air Concentration (µg/m³)</label>
+      <input id="conc" type="number" step="any" value="1.0" oninput="calcRisk()" />
+      <label style="font-size:0.8rem; color:#94a3b8;">Exposure Scenario</label>
       <select id="scenario" onchange="calcRisk()">
-        <option value="1">24/7 Residential (70-yr baseline)</option>
-        <option value="3">24/7 Residential w/ Child ASF (3x early-life)</option>
-        <option value="0.33">Occupational / 8-hr Worker (~0.33x)</option>
+        <option value="1">24/7 Residential (70-yr, 24 hrs/day)</option>
+        <option value="3">24/7 Residential w/ Child Sensitivity</option>
+        <option value="0.33">Occupational / 8-hr Fence-line</option>
       </select>
       <div id="calc-out" class="result"></div>
     </div>
@@ -68,62 +68,24 @@
     let items = [], filter = "all";
     async function init() {
       try {
-        const res = await fetch("feed.json?t=" + Date.now());
+        const res = await fetch("https://raw.githubusercontent.com/redcloudscience-cmd/r9-airtox-radar/main/feed.json?t=" + Date.now());
         items = await res.json();
       } catch { items = []; }
       render(); calcRisk();
     }
     function showTab(name, el) {
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
       document.getElementById("feed-view").classList.toggle("hidden", name !== "feed");
       document.getElementById("calc-view").classList.toggle("hidden", name !== "calc");
     }
     function setFilter(f, el) {
       filter = f;
-      document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
       render();
     }
     function render() {
       const q = document.getElementById("search").value.toLowerCase();
       const filtered = items.filter(i => {
-        const matchF = filter === "all" || i.tier === filter || i.source === filter;
-        const matchQ = !q || `${i.title} ${i.summary} ${i.source}`.toLowerCase().includes(q);
-        return matchF && matchQ;
-      });
-      document.getElementById("count").textContent = `${filtered.length} alerts`;
-      document.getElementById("list").innerHTML = filtered.length ? filtered.map(i => `
-        <div class="card ${i.tier === 'urgent' ? 'urgent' : ''}">
-          <div class="meta"><span>${i.source}</span><span>${i.date}</span></div>
-          <div class="title">${i.title}</div>
-          <div class="summary">${i.summary}</div>
-          <div class="actions">
-            <a href="${i.url}" target="_blank">Open Source →</a>
-            <button onclick='copyBrief(${JSON.stringify(i)})'>Copy Brief</button>
-          </div>
-        </div>`).join("") : `<div class="card">No matching items yet. Run the GitHub Action once to populate feed.json.</div>`;
-    }
-    function copyBrief(i) {
-      navigator.clipboard.writeText(`• [${i.source} | ${i.date}] ${i.title} — ${i.url}`);
-      alert("Copied 1-line supervisor brief!");
-    }
-    function calcRisk() {
-      const [irisIur, oehhaIur, irisRfc, oehhaRel, organ] = document.getElementById("chem").value.split(",");
-      const c = parseFloat(document.getElementById("conc").value) || 0;
-      const mult = parseFloat(document.getElementById("scenario").value);
-      const ec = c * mult;
-      const irisPm = (+irisIur * ec * 1e6).toFixed(1);
-      const oehhaPm = (+oehhaIur * ec * 1e6).toFixed(1);
-      const irisHq = +irisRfc > 0 ? (c / +irisRfc).toFixed(2) : "N/A";
-      const oehhaHq = +oehhaRel > 0 ? (c / +oehhaRel).toFixed(2) : "N/A";
-      document.getElementById("calc-out").innerHTML = `
-        <strong>Target Organ:</strong> ${organ}<br>
-        <strong>EPA IRIS Cancer Risk:</strong> ${irisPm} in a million<br>
-        <strong>CA OEHHA Cancer Risk:</strong> ${oehhaPm} in a million<br>
-        <strong>Chronic HQ (IRIS / OEHHA):</strong> ${irisHq} / ${oehhaHq}`;
-    }
-    init();
-  </script>
-</body>
-</html>
+        const matchF = filter === "all" || (filter === "urgent" && i.tier === "urgent") || (filter === "federal" && i.source.includes("Federal")) || (filter === "baaqmd"
