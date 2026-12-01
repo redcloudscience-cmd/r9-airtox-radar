@@ -8,8 +8,8 @@
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     h1 { font-size: 1.2rem; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab, .chip, button { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab, .chip, button { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 11px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; }
     .tab.active, .chip.active { background: #0284c7; color: white; border-color: #0ea5e9; }
     input, select { width: 100%; box-sizing: border-box; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
@@ -17,14 +17,14 @@
     .meta { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; display: flex; justify-content: space-between; }
     .title { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
     .summary { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px; }
-    .actions { display: flex; gap: 8px; }
-    a { color: #38bdf8; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    a { color: #38bdf8; text-decoration: none; font-size: 0.85rem; }
     .hidden { display: none; }
     .result { background: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid #334155; margin-top: 8px; font-size: 0.85rem; line-height: 1.4; }
   </style>
 </head>
 <body>
-  <h1><span>R9 AirTox Radar</span><span id="count">0 alerts</span></h1>
+  <h1><span>R9 AirTox Radar</span><span id="count">Loading...</span></h1>
   <div class="tabs">
     <button class="tab active" onclick="showTab('feed', this)">Live Radar</button>
     <button class="tab" onclick="showTab('calc', this)">Risk Math</button>
@@ -34,9 +34,11 @@
     <input id="search" type="search" placeholder="Search EtO, Acrolein, Chiquita, NESHAP..." oninput="render()" />
     <div class="tabs">
       <button class="chip active" onclick="setFilter('all', this)">All</button>
-      <button class="chip" onclick="setFilter('urgent', this)">Urgent Only</button>
-      <button class="chip" onclick="setFilter('federal', this)">Federal</button>
-      <button class="chip" onclick="setFilter('baaqmd', this)">BAAQMD</button>
+      <button class="chip" onclick="setFilter('urgent', this)">Urgent</button>
+      <button class="chip" onclick="setFilter('Federal', this)">Federal</button>
+      <button class="chip" onclick="setFilter('CARB', this)">CARB</button>
+      <button class="chip" onclick="setFilter('BAAQMD', this)">BAAQMD</button>
+      <button class="chip" onclick="setFilter('SCAQMD', this)">SCAQMD</button>
     </div>
     <div id="list"></div>
   </div>
@@ -45,14 +47,14 @@
     <div class="card">
       <label style="font-size:0.8rem; color:#94a3b8;">Pollutant (EPA IRIS / CA OEHHA)</label>
       <select id="chem" onchange="calcRisk()">
-        <option value="0.000078,0.000029,30,3,Benzene,Blood / Immune">Benzene (IUR: 7.8e-5 | RfC: 30 µg/m³)</option>
+        <option value="0.000078,0.000029,30,3,Benzene,Blood / Immune">Benzene (IUR: 7.8e-5 | RfC: 30 ug/m3)</option>
         <option value="0.003,0.0037,0,30,Ethylene Oxide,Lymphoid / Breast">Ethylene Oxide (IUR: 3.0e-3 | RfC: --)</option>
-        <option value="0.012,0.15,0.1,0.2,Hexavalent Chromium,Lung / Respiratory">Hexavalent Chromium (IUR: 1.2e-2 | RfC: 0.1 µg/m³)</option>
-        <option value="0,0,0.00002,0.00035,Acrolein,Respiratory / Nasal">Acrolein (IUR: -- | RfC: 0.02 µg/m³)</option>
-        <option value="0,0,0.0003,5,Diesel PM,Lung / Respiratory">Diesel PM (IUR: -- | RfC: 5 µg/m³)</option>
-        <option value="0.00003,0.00017,2,2,1,3-Butadiene,Leukemia / Reproductive">1,3-Butadiene (IUR: 3.0e-5 | RfC: 2 µg/m³)</option>
+        <option value="0.012,0.15,0.1,0.2,Hexavalent Chromium,Lung / Respiratory">Hexavalent Chromium (IUR: 1.2e-2 | RfC: 0.1 ug/m3)</option>
+        <option value="0,0,0.00002,0.00035,Acrolein,Respiratory / Nasal">Acrolein (IUR: -- | RfC: 0.02 ug/m3)</option>
+        <option value="0,0,0.0003,5,Diesel PM,Lung / Respiratory">Diesel PM (IUR: -- | RfC: 5 ug/m3)</option>
+        <option value="0.00003,0.00017,2,2,1,3-Butadiene,Leukemia / Reproductive">1,3-Butadiene (IUR: 3.0e-5 | RfC: 2 ug/m3)</option>
       </select>
-      <label style="font-size:0.8rem; color:#94a3b8;">Air Concentration (µg/m³)</label>
+      <label style="font-size:0.8rem; color:#94a3b8;">Air Concentration (ug/m3)</label>
       <input id="conc" type="number" step="any" value="1.0" oninput="calcRisk()" />
       <label style="font-size:0.8rem; color:#94a3b8;">Exposure Scenario</label>
       <select id="scenario" onchange="calcRisk()">
@@ -65,27 +67,120 @@
   </div>
 
   <script>
-    let items = [], filter = "all";
+    var items = [];
+    var filter = "all";
+
     async function init() {
       try {
-        const res = await fetch("https://raw.githubusercontent.com/redcloudscience-cmd/r9-airtox-radar/main/feed.json?t=" + Date.now());
+        var url = "https://raw.githubusercontent.com/redcloudscience-cmd/r9-airtox-radar/main/feed.json?t=" + Date.now();
+        var res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         items = await res.json();
-      } catch { items = []; }
-      render(); calcRisk();
+      } catch (err) {
+        document.getElementById("list").innerHTML = '<div class="card">Fetch error: ' + err.message + '</div>';
+      }
+      render();
+      calcRisk();
     }
+
     function showTab(name, el) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
       el.classList.add("active");
       document.getElementById("feed-view").classList.toggle("hidden", name !== "feed");
       document.getElementById("calc-view").classList.toggle("hidden", name !== "calc");
     }
+
     function setFilter(f, el) {
       filter = f;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".chip").forEach(function(c) { c.classList.remove("active"); });
       el.classList.add("active");
       render();
     }
+
     function render() {
-      const q = document.getElementById("search").value.toLowerCase();
-      const filtered = items.filter(i => {
-        const matchF = filter === "all" || (filter === "urgent" && i.tier === "urgent") || (filter === "federal" && i.source.includes("Federal")) || (filter === "baaqmd"
+      var q = document.getElementById("search").value.toLowerCase();
+      var filtered = items.filter(function(i) {
+        var matchF = filter === "all" || (filter === "urgent" && i.tier === "urgent") || (i.source && i.source.indexOf(filter) !== -1);
+        var hay = ((i.title || "") + " " + (i.summary || "")).toLowerCase();
+        var matchQ = !q || hay.indexOf(q) !== -1;
+        return matchF && matchQ;
+      });
+
+      document.getElementById("count").textContent = filtered.length + " alerts";
+      var list = document.getElementById("list");
+      list.innerHTML = "";
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="card">No matching items found.</div>';
+        return;
+      }
+
+      filtered.forEach(function(i) {
+        var card = document.createElement("div");
+        card.className = "card" + (i.tier === "urgent" ? " urgent" : "");
+
+        var meta = document.createElement("div");
+        meta.className = "meta";
+        meta.innerHTML = "<span>" + (i.source || "") + "</span><span>" + (i.date || "") + "</span>";
+
+        var title = document.createElement("div");
+        title.className = "title";
+        title.textContent = i.title || "";
+
+        var summary = document.createElement("div");
+        summary.className = "summary";
+        summary.textContent = i.summary || "";
+
+        var actions = document.createElement("div");
+        actions.className = "actions";
+
+        var link = document.createElement("a");
+        link.href = i.url || "#";
+        link.target = "_blank";
+        link.textContent = "View Official Source";
+
+        var btn = document.createElement("button");
+        btn.textContent = "Copy Brief";
+        btn.onclick = function() {
+          navigator.clipboard.writeText("[" + i.source + "] " + i.title + " (" + i.url + ")");
+          alert("Copied 1-line supervisor brief!");
+        };
+
+        actions.appendChild(link);
+        actions.appendChild(btn);
+        card.appendChild(meta);
+        card.appendChild(title);
+        card.appendChild(summary);
+        card.appendChild(actions);
+        list.appendChild(card);
+      });
+    }
+
+    function calcRisk() {
+      var parts = document.getElementById("chem").value.split(",");
+      var irisIur = parseFloat(parts[0]);
+      var oehhaIur = parseFloat(parts[1]);
+      var irisRfc = parseFloat(parts[2]);
+      var oehhaRfc = parseFloat(parts[3]);
+      var organ = parts[4];
+
+      var c = parseFloat(document.getElementById("conc").value) || 0;
+      var mult = parseFloat(document.getElementById("scenario").value) || 1;
+      var ec = c * mult;
+
+      var irisPm = (irisIur * ec * 1e6).toFixed(1);
+      var oehhaPm = (oehhaIur * ec * 1e6).toFixed(1);
+      var irisHq = irisRfc > 0 ? (c / irisRfc).toFixed(2) : "N/A";
+      var oehhaHq = oehhaRfc > 0 ? (c / oehhaRfc).toFixed(2) : "N/A";
+
+      document.getElementById("calc-out").innerHTML =
+        "<strong>Target Organ:</strong> " + organ + "<br/>" +
+        "<strong>EPA IRIS Cancer Risk:</strong> " + (irisIur > 0 ? irisPm + " in 1,000,000" : "Not Quantified") + "<br/>" +
+        "<strong>CA OEHHA Cancer Risk:</strong> " + (oehhaIur > 0 ? oehhaPm + " in 1,000,000" : "Not Quantified") + "<br/>" +
+        "<strong>Chronic Hazard Quotient:</strong> IRIS HQ: " + irisHq + " | OEHHA HQ: " + oehhaHq;
+    }
+
+    init();
+  </script>
+</body>
+</html>
