@@ -18,6 +18,15 @@
     "tier": "normal"
   },
   {
+    "id": "http://ww2.arb.ca.gov/news/after-cutting-cancer-risk-60-carb-adopts-new-plan-tackle-emerging-air-toxics",
+    "source": "CARB",
+    "date": "Wed, 09 Dec 2026",
+    "title": "After cutting cancer risk 60%, CARB adopts new plan to tackle emerging air toxics",
+    "summary": "After cutting cancer risk 60%, CARB adopts new plan to tackle emerging air toxics \nllambert\nWed, 12/09/2026 - 14:56\n  December 10, 2026  26-19    Office of Communications  comms@arb.ca.gov  What you need to know: The California Air Resource...",
+    "url": "http://ww2.arb.ca.gov/news/after-cutting-cancer-risk-60-carb-adopts-new-plan-tackle-emerging-air-toxics",
+    "tier": "urgent"
+  },
+  {
     "id": "http://ww2.arb.ca.gov/news/california-and-quebec-release-summary-results-49th-joint-cap-and-invest-allowance-auction",
     "source": "CARB",
     "date": "Wed, 25 Nov 2026",
@@ -87,15 +96,6 @@
     "title": "California dedicates $70 million for incentives to reduce emissions from off-road equipment",
     "summary": "California dedicates $70 million for incentives to reduce emissions from off-road equipment \nbbranan\nThu, 07/02/2026 - 11:10\n  July 2, 2026  26-10    Office of Communications(916) 322-2990  What you need to know:\u00a0The California Air Resource...",
     "url": "http://ww2.arb.ca.gov/news/california-dedicates-70-million-incentives-reduce-emissions-road-equipment",
-    "tier": "normal"
-  },
-  {
-    "id": "http://ww2.arb.ca.gov/news/california-and-quebec-sign-agreement-washington-begin-process-link-carbon-markets",
-    "source": "CARB",
-    "date": "Thu, 25 Jun 2026",
-    "title": "California and Quebec sign agreement with Washington to begin process to link carbon markets",
-    "summary": "California and Quebec sign agreement with Washington to begin process to link carbon markets \nbafanador\nThu, 06/25/2026 - 13:53\n  June 25, 2026  26-09    Office of Communications(916) 322-2990  What you need to know: California, Qu\u00e9bec and ...",
-    "url": "http://ww2.arb.ca.gov/news/california-and-quebec-sign-agreement-washington-begin-process-link-carbon-markets",
     "tier": "normal"
   }
 ]
